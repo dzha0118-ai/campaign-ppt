@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张德智 | 文宣部负责人竞选</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#F7F5F2;font-family:'Noto Sans SC','Microsoft YaHei',sans-serif;color:#6B6B6B}
+
+.f-serif{font-family:'Noto Serif SC','Songti SC',serif}
+.f-display{font-family:'Playfair Display','Times New Roman',serif}
+.f-sans{font-family:'Noto Sans SC','Microsoft YaHei',sans-serif}
+.f-hand{font-family:'Caveat','KaiTi',cursive}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes flyUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flyDown{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes wipeLeft{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes letterReveal{from{opacity:0;letter-spacing:.3em}to{opacity:1;letter-spacing:.05em}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+
+.a-f{opacity:0;animation:fadeIn .6s cubic-bezier(.25,.1,.25,1) forwards}
+.a-u{opacity:0;animation:flyUp .6s cubic-bezier(.25,.1,.25,1) forwards}
+.a-d{opacity:0;animation:flyDown .6s cubic-bezier(.25,.1,.25,1) forwards}
+.a-z{opacity:0;animation:zoomIn .7s cubic-bezier(.25,.1,.25,1) forwards}
+.a-w{transform:scaleX(0);transform-origin:left;animation:wipeLeft .8s cubic-bezier(.25,.1,.25,1) forwards}
+.a-wc{transform:scaleX(0);transform-origin:center;animation:wipeLeft .6s cubic-bezier(.25,.1,.25,1) forwards}
+.a-l{opacity:0;animation:letterReveal .8s cubic-bezier(.25,.1,.25,1) forwards}
+.a-sl{opacity:0;animation:slideLeft .6s cubic-bezier(.25,.1,.25,1) forwards}
+
+.slide{position:fixed;top:0;left:0;width:100vw;height:100vh;opacity:0;pointer-events:none;transition:opacity .35s ease;background:#F7F5F2;z-index:0}
+.slide.active{opacity:1;pointer-events:auto;z-index:10}
+
+.s1{padding:60px 80px;display:flex;flex-direction:column;justify-content:space-between}
+.s1-name{font-family:'Noto Serif SC','Songti SC',serif;font-size:clamp(56px,9vw,120px);font-weight:900;color:#1B4D3E;line-height:1;letter-spacing:.04em}
+.s1-line{width:55%;height:1px;background:linear-gradient(to right,#C4BBAF,transparent);margin-top:20px}
+.s1-sub{font-family:'Noto Sans SC',sans-serif;font-size:15pt;color:#8A8279;letter-spacing:.2em;margin-top:18px;font-weight:300}
+.s1-tags{text-align:right;font-family:'Noto Sans SC',sans-serif;font-size:10pt;color:#8A8279;line-height:1.9;letter-spacing:.06em;font-weight:300}
+
+.s2{padding:45px 80px 40px}
+.s2-header{text-align:center;margin-bottom:16px}
+.s2-header-en{font-family:'Playfair Display',serif;font-size:11pt;letter-spacing:.25em;color:#A8A09A;text-transform:uppercase;font-weight:400}
+.s2-header-cn{font-family:'Noto Serif SC',serif;font-size:14pt;color:#6B6B6B;margin-top:6px;letter-spacing:.1em;font-weight:400}
+.s2-cols{display:flex;position:relative;gap:0}
+.s2-col{flex:1;padding:0 28px;position:relative}
+.s2-col:first-child{padding-left:0}
+.s2-col:last-child{padding-right:0}
+.s2-vline{position:absolute;top:0;width:1px;height:100%;background:linear-gradient(to bottom,transparent,#D5CFC8,transparent)}
+.s2-vline:nth-of-type(1){left:33.33%}
+.s2-vline:nth-of-type(2){left:66.66%}
+.s2-title-small{font-family:'Noto Serif SC',serif;font-size:17pt;font-weight:700;color:#1B4D3E;margin-bottom:12px;letter-spacing:.04em}
+.s2-item-small{font-size:12pt;color:#6B6B6B;line-height:1.9;font-weight:400}
+.s2-hline{height:1px;background:linear-gradient(to right,transparent,#D5CFC8,transparent);margin:18px 0}
+.s2-big-item{font-family:'Noto Serif SC',serif;font-size:clamp(26pt,3.5vw,38pt);font-weight:700;color:#1B4D3E;line-height:1.35;letter-spacing:.02em;margin:10px 0}
+.s2-big-num{font-family:'Playfair Display',serif;font-size:clamp(36pt,5vw,60pt);font-weight:700;color:#1B4D3E;line-height:1;letter-spacing:0;display:inline-block;margin-right:8px}
+.s2-right{width:380px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.s2-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.s2-shot-img{width:100%;height:95px;object-fit:cover;border:1px solid #D5CFC8;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.s2-shot-label{font-size:9pt;color:#8A8279;text-align:center;margin-top:4px;letter-spacing:.04em}
+
+.s3{display:flex;align-items:center;justify-content:center;position:relative;padding:0 80px}
+.s3-quote{position:absolute;left:12%;top:10%;font-family:'Playfair Display',serif;font-size:180pt;color:#1B4D3E;opacity:.04;font-weight:400;line-height:1;pointer-events:none}
+.s3-text{padding-left:18%;position:relative;z-index:2}
+.s3-l1{font-size:15pt;color:#8A8279;font-weight:300;letter-spacing:.04em;margin-bottom:8px}
+.s3-l2{font-family:'Noto Serif SC',serif;font-size:24pt;color:#1B4D3E;font-weight:700;margin-bottom:50px;letter-spacing:.04em;line-height:1.4}
+.s3-l3{font-size:15pt;color:#8A8279;font-weight:300;letter-spacing:.04em;margin-bottom:10px}
+.s3-l4{font-family:'Noto Serif SC',serif;font-size:clamp(28pt,4vw,40pt);color:#1B4D3E;font-weight:900;letter-spacing:.06em}
+
+.s4{padding:80px;display:flex;gap:80px}
+.s4-left{flex:4}
+.s4-right{flex:6;display:flex;flex-direction:column;justify-content:center;padding-left:60px}
+.s4-title{font-family:'Noto Serif SC',serif;font-size:28pt;font-weight:700;color:#1B4D3E;margin-bottom:36px;letter-spacing:.04em}
+.s4-text{font-size:14pt;color:#6B6B6B;line-height:2;margin-bottom:10px;font-weight:400}
+.s4-dot-row{display:flex;align-items:center;gap:20px;margin:18px 0}
+.s4-dot{width:14px;height:14px;border-radius:50%;background:#1B4D3E;flex-shrink:0}
+.s4-dot-sm{width:10px;height:10px}
+.s4-dot-label{font-family:'Noto Serif SC',serif;font-size:15pt;letter-spacing:.02em}
+.s4-dot-sub{font-size:10pt;color:#8A8279;margin-top:2px;font-weight:300}
+.s4-hot{font-family:'Noto Serif SC',serif;color:#C4553A;font-size:13pt;font-style:italic;font-weight:600;margin-top:24px;letter-spacing:.04em}
+
+.s5{padding:80px;display:flex;gap:80px}
+.s5-left{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.s5-phone{width:280px;height:520px;border:1.5px solid #D5CFC8;border-radius:36px;overflow:hidden;position:relative;box-shadow:0 8px 32px rgba(0,0,0,.06)}
+.s5-phone-img{width:100%;height:100%;object-fit:cover}
+.s5-anno{position:absolute;font-size:15pt;color:#C4553A;font-style:italic;font-family:'Caveat','KaiTi',cursive;letter-spacing:.04em}
+.s5-anno1{top:100px;right:-70px;font-size:18pt;transform:rotate(-8deg)}
+.s5-anno2{bottom:160px;left:10px;font-size:16pt;transform:rotate(5deg)}
+.s5-right{flex:1;padding-top:30px}
+
+.s6{padding:55px 80px 35px}
+.s6-cards{position:relative;height:58%;margin-bottom:20px}
+.s6-card{position:absolute;border:1px solid #D5CFC8;border-radius:10px;padding:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.s6-card1{left:6%;top:3%;background:#fff}
+.s6-card2{left:42%;top:3%;background:#FAFAF8}
+.s6-card3{left:54%;top:32%;background:#F5F4F0}
+.s6-card4{left:48%;top:62%;background:#F0EEEB}
+.s6-card5{left:32%;top:48%;background:#EBE9E5}
+.s6-card-num{font-family:'Playfair Display',serif;font-size:12pt;color:#A8A09A;margin-bottom:4px}
+.s6-card-text{font-family:'Noto Serif SC',serif;font-size:13pt;color:#1B4D3E;font-weight:600;line-height:1.4;letter-spacing:.02em}
+.s6-approx{position:absolute;left:56%;top:44%;font-family:'Playfair Display',serif;font-size:42pt;color:#C4553A;font-weight:700;transform:rotate(-5deg)}
+
+.s7{padding:90px 80px;display:flex;flex-direction:column}
+.s7-cols{display:flex;flex:1;gap:0;align-items:center}
+.s7-col{flex:1;padding:0 36px;position:relative}
+.s7-col:not(:last-child)::after{content:'';position:absolute;right:0;top:15%;width:1px;height:55%;background:linear-gradient(to bottom,transparent,#D5CFC8,transparent)}
+.s7-pain{font-size:14pt;color:#8A8279;position:relative;display:inline-block;margin-bottom:18px;letter-spacing:.04em}
+.s7-strike{position:absolute;left:-2%;top:48%;width:104%;height:2px;background:#C4553A}
+.s7-sol{font-family:'Noto Serif SC',serif;font-size:22pt;color:#1B4D3E;font-weight:700;margin-bottom:10px;letter-spacing:.02em;line-height:1.3}
+.s7-action{font-size:13pt;color:#8A8279;line-height:1.6;margin-bottom:28px;font-weight:300}
+.s7-underline{width:45%;height:2px;background:#1B4D3E}
+
+.s8{padding:50px 80px;display:flex;flex-direction:column;align-items:center}
+.s8-top{text-align:center;margin-bottom:10px}
+.s8-sub{font-size:14pt;color:#8A8279;font-weight:300;letter-spacing:.06em}
+.s8-title{font-family:'Noto Serif SC',serif;font-size:22pt;color:#1B4D3E;font-weight:700;margin-top:8px;letter-spacing:.04em}
+.s8-phone{width:280px;height:460px;border:1.5px solid #D5CFC8;border-radius:24px;overflow:hidden;margin:16px 0;box-shadow:0 8px 32px rgba(0,0,0,.06)}
+.s8-phone-img{width:100%;height:100%;object-fit:cover}
+.s8-bubbles{position:relative;width:100%;flex:1;min-height:80px}
+.s8-bubble{position:absolute;padding:8px 18px;border-radius:20px;font-size:12pt;letter-spacing:.04em;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.s8-bg1{background:#E8F0EC;color:#1B4D3E}
+.s8-bg2{background:#F0EEEB;color:#6B6B6B}
+.s8-bottom{font-family:'Noto Serif SC',serif;font-size:17pt;color:#1B4D3E;text-align:center;margin-top:10px;letter-spacing:.04em;font-weight:600}
+
+.s9{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 80px}
+.s9-setup{font-size:17pt;color:#8A8279;text-align:center;font-weight:300;letter-spacing:.04em}
+.s9-phrases{display:flex;gap:60px;margin-top:30px;align-items:flex-start}
+.s9-phrase{text-align:center}
+.s9-text{font-family:'Noto Serif SC',serif;font-size:clamp(28pt,4vw,40pt);color:#1B4D3E;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+.s9-line{width:70%;height:2px;background:#1B4D3E;margin:14px auto 0}
+
+.s10{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.s10-thanks{font-family:'Noto Serif SC',serif;font-size:clamp(64px,12vw,120px);font-weight:900;color:#1B4D3E;letter-spacing:.08em;line-height:1}
+.s10-sub{font-size:14pt;color:#8A8279;margin-top:28px;letter-spacing:.08em;font-weight:300}
+.s10-logo{position:absolute;right:80px;bottom:60px;width:40px;height:40px;background:#1B4D3E;border-radius:50%;opacity:.7}
+
+.progress-dots{position:fixed;top:60px;right:80px;display:flex;gap:8px;z-index:100;opacity:0;pointer-events:none}
+.progress-dots.show{opacity:1}
+.progress-dot{width:6px;height:6px;border-radius:50%;border:1px solid #D5CFC8;background:transparent}
+.progress-dot.active{background:#1B4D3E;border-color:#1B4D3E}
+.progress-dot.done{background:rgba(107,107,107,.4);border-color:transparent}
+.page-num{position:fixed;right:80px;bottom:40px;font-family:'Playfair Display',serif;font-size:10pt;color:#A8A09A;letter-spacing:.15em;z-index:100;opacity:0}
+.page-num.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="progress-dots" id="progressDots">
+  <div class="progress-dot" id="pd0"></div>
+  <div class="progress-dot" id="pd1"></div>
+  <div class="progress-dot" id="pd2"></div>
+</div>
+<div class="page-num" id="pageNum">01 / 10</div>
+
+<!-- ==================== SLIDE 1 ==================== -->
+<div class="slide s1 active" id="slide0">
+  <div>
+    <div class="s1-name a-u" style="animation-delay:.2s">张德智</div>
+    <div class="s1-line a-w" style="animation-delay:.45s"></div>
+    <div class="s1-sub a-f" style="animation-delay:.7s">新媒体中心文宣部负责人竞选</div>
+  </div>
+  <div class="s1-tags">
+    <div class="a-f" style="animation-delay:.9s">写东西的人</div>
+    <div class="a-f" style="animation-delay:1.05s">干实事的人</div>
+    <div class="a-f" style="animation-delay:1.2s">想解决问题的人</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 2 ==================== -->
+<div class="slide s2" id="slide1">
+  <div class="s2-header">
+    <div class="s2-header-en a-f" style="animation-delay:.2s">ABOUT ME</div>
+    <div class="s2-header-cn a-f" style="animation-delay:.35s">个人简介</div>
+  </div>
+
+  <div class="s2-cols" style="height:auto;margin-bottom:14px">
+    <div class="s2-vline a-w" style="animation-delay:.4s;animation-duration:.7s"></div>
+    <div class="s2-vline a-w" style="animation-delay:.4s;animation-duration:.7s"></div>
+    <div class="s2-col">
+      <div class="s2-title-small a-u" style="animation-delay:.5s">学业</div>
+      <div class="s2-item-small a-f" style="animation-delay:.7s">英语笔译，规格化成绩 81.07，前 25%，专八优秀</div>
+    </div>
+    <div class="s2-col">
+      <div class="s2-title-small a-u" style="animation-delay:.65s">竞赛</div>
+      <div class="s2-item-small a-f" style="animation-delay:.85s">21世纪杯全国二等奖、外研社国才杯省三等、普译奖省二等</div>
+    </div>
+    <div class="s2-col">
+      <div class="s2-title-small a-u" style="animation-delay:.8s">学术</div>
+      <div class="s2-item-small a-f" style="animation-delay:1s">本科一作论文发外刊，参会论文获评二等奖</div>
+    </div>
+  </div>
+
+  <div class="s2-hline a-w" style="animation-delay:1.1s"></div>
+
+  <div style="display:flex;gap:30px;height:calc(100% - 210px)">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px">
+      <div class="s2-title-small a-u" style="animation-delay:1.2s;font-size:15pt">学生工作</div>
+      <div class="a-sl" style="animation-delay:1.35s"><span class="s2-big-num">9</span><span class="s2-big-item" style="font-size:clamp(22pt,3vw,32pt)">篇原创推文</span></div>
+      <div class="a-sl" style="animation-delay:1.55s"><span class="s2-big-item" style="font-size:clamp(22pt,3vw,32pt)">暑期实践项目负责人</span></div>
+      <div class="a-sl" style="animation-delay:1.75s"><span class="s2-big-num">42</span><span class="s2-big-item" style="font-size:clamp(22pt,3vw,32pt)">小时志愿服务</span></div>
+    </div>
+    <div class="s2-right">
+      <div class="a-f" style="animation-delay:1.3s;font-size:10pt;color:#A8A09A;margin-bottom:6px;letter-spacing:.06em">推文作品</div>
+      <div class="s2-grid">
+        <div class="a-f" style="animation-delay:1.45s"><img class="s2-shot-img" src="push-rock-climbing.png"><div class="s2-shot-label">攀岩活动</div></div>
+        <div class="a-f" style="animation-delay:1.55s"><img class="s2-shot-img" src="push-marathon.png"><div class="s2-shot-label">尚湖马拉松</div></div>
+        <div class="a-f" style="animation-delay:1.65s"><img class="s2-shot-img" src="push-xiaohan.png"><div class="s2-shot-label">节气推文</div></div>
+        <div class="a-f" style="animation-delay:1.75s"><img class="s2-shot-img" src="push-sbti.png"><div class="s2-shot-label">互动推文</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 3 ==================== -->
+<div class="slide s3" id="slide2">
+  <div class="s3-quote a-f" style="animation-delay:.3s;animation-duration:1.5s">"</div>
+  <div class="s3-text">
+    <div class="s3-l1 a-f" style="animation-delay:.5s">这一年写推文，</div>
+    <div class="s3-l2 a-u" style="animation-delay:.7s">有三个时刻让我印象很深——</div>
+    <div style="height:40px"></div>
+    <div class="s3-l3 a-f" style="animation-delay:1.1s">不是高光时刻。</div>
+    <div class="s3-l4 a-z" style="animation-delay:1.4s">是卡壳的时刻。</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 4 ==================== -->
+<div class="slide s4" id="slide3">
+  <div class="s4-left">
+    <div class="s4-title a-sl" style="animation-delay:.4s">时效断档</div>
+    <div class="s4-text a-f" style="animation-delay:.7s">活动周五晚上办的，推文下周二才推送。</div>
+    <div class="s4-text a-f" style="animation-delay:.88s">没有活动日历，活动部门和文宣部信息不对称。</div>
+    <div class="s4-text a-f" style="animation-delay:1.06s">热度窗口期过了，推文沦为存档案而不是传播媒介。</div>
+  </div>
+  <div class="s4-right">
+    <div class="s4-dot-row a-z" style="animation-delay:1s"><div class="s4-dot"></div><div><div class="s4-dot-label" style="color:#1B4D3E;font-weight:700">周五</div><div class="s4-dot-sub">活动当晚</div></div></div>
+    <div class="s4-dot-row a-z" style="animation-delay:1.2s"><div class="s4-dot" style="background:#4A7D6E;width:11px;height:11px"></div><div><div class="s4-dot-label" style="color:#4A7D6E">周六</div><div class="s4-dot-sub">最佳推送窗口</div></div></div>
+    <div class="s4-dot-row a-z" style="animation-delay:1.4s"><div class="s4-dot s4-dot-sm" style="background:#8A8279"></div><div><div class="s4-dot-label" style="color:#8A8279;font-size:13pt">周一</div></div></div>
+    <div class="s4-dot-row a-z" style="animation-delay:1.6s"><div class="s4-dot s4-dot-sm" style="background:#D5CFC8"></div><div><div class="s4-dot-label" style="color:#A8A09A;font-size:12pt">周二</div><div class="s4-dot-sub">推文发出</div></div></div>
+    <div class="s4-hot a-f" style="animation-delay:1.85s">热度已过</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 5 ==================== -->
+<div class="slide s5" id="slide4">
+  <div class="s5-left">
+    <div class="s5-phone a-f" style="animation-delay:.5s">
+      <img class="s5-phone-img" src="push-xiaohan.png">
+      <div class="s5-anno s5-anno1 a-f" style="animation-delay:1.5s">图挂了</div>
+      <div class="s5-anno s5-anno2 a-f" style="animation-delay:1.7s">错别字</div>
+    </div>
+  </div>
+  <div class="s5-right">
+    <div class="s4-title a-sl" style="animation-delay:.4s">质量失控</div>
+    <div class="s4-text a-f" style="animation-delay:.7s">推文发出去了，评论区有人说图挂了、有错别字。</div>
+    <div class="s4-text a-f" style="animation-delay:.92s">写稿的人自己校对，看不见自己的错误。</div>
+    <div class="s4-text a-f" style="animation-delay:1.14s">一篇有错别字或坏图的推文，传递的潜台词是这个号没人认真管。</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 6 ==================== -->
+<div class="slide s6" id="slide5">
+  <div class="s6-cards">
+    <div class="s6-card s6-card1 a-u" style="animation-delay:.5s"><div class="s6-card-num">01</div><div class="s6-card-text">老师说标题不够正式</div></div>
+    <div class="s6-card s6-card2 a-u" style="animation-delay:.65s"><div class="s6-card-num">02</div><div class="s6-card-text">主席说内容太官方</div></div>
+    <div class="s6-card s6-card3 a-u" style="animation-delay:.8s"><div class="s6-card-num">03</div><div class="s6-card-text">活动部门说漏了赞助商logo</div></div>
+    <div class="s6-card s6-card4 a-u" style="animation-delay:.95s"><div class="s6-card-num">04</div><div class="s6-card-text">团委说某句话要换个说法</div></div>
+    <div class="s6-card s6-card5 a-u" style="animation-delay:1.1s"><div class="s6-card-num">05</div><div class="s6-card-text">发现第一版和第五版……</div></div>
+    <div class="s6-approx a-z" style="animation-delay:1.6s">≈</div>
+  </div>
+  <div>
+    <div class="s4-title a-sl" style="animation-delay:.3s">跨部门协调低效</div>
+    <div class="s4-text a-f" style="animation-delay:.5s">一个稿子改了五遍。每一遍来自不同部门的不同标准。</div>
+    <div class="s4-text a-f" style="animation-delay:.7s">没有前置对齐，每个人都在自己的轮次里提修改意见，而不是在一开始达成共识。</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 7 ==================== -->
+<div class="slide s7" id="slide6">
+  <div class="s7-cols">
+    <div class="s7-col">
+      <div class="s7-pain a-f" style="animation-delay:.4s">时效断档<div class="s7-strike a-w" style="animation-delay:.7s"></div></div>
+      <div class="s7-sol a-u" style="animation-delay:.9s">提前排个活动日历</div>
+      <div class="s7-action a-f" style="animation-delay:1.1s">每周对接各部门下周活动</div>
+      <div class="s7-underline a-w" style="animation-delay:1.3s"></div>
+    </div>
+    <div class="s7-col">
+      <div class="s7-pain a-f" style="animation-delay:.6s">质量失控<div class="s7-strike a-w" style="animation-delay:.9s"></div></div>
+      <div class="s7-sol a-u" style="animation-delay:1.1s">找个人互相校对</div>
+      <div class="s7-action a-f" style="animation-delay:1.3s">自己写的自己看不出错</div>
+      <div class="s7-underline a-w" style="animation-delay:1.5s"></div>
+    </div>
+    <div class="s7-col">
+      <div class="s7-pain a-f" style="animation-delay:.8s">跨部门协调低效<div class="s7-strike a-w" style="animation-delay:1.1s"></div></div>
+      <div class="s7-sol a-u" style="animation-delay:1.3s">动笔前先对齐需求</div>
+      <div class="s7-action a-f" style="animation-delay:1.5s">别等写完了再改</div>
+      <div class="s7-underline a-w" style="animation-delay:1.7s"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 8 ==================== -->
+<div class="slide s8" id="slide7">
+  <div class="s8-top">
+    <div class="s8-sub a-f" style="animation-delay:.2s">在保证活动报道不掉链子的前提下，</div>
+    <div class="s8-title a-f" style="animation-delay:.4s">做一些同学愿意主动点开的内容</div>
+  </div>
+  <div class="s8-phone a-f" style="animation-delay:.55s">
+    <img class="s8-phone-img" src="push-sbti.png">
+  </div>
+  <div class="s8-bubbles">
+    <div class="s8-bubble s8-bg1 a-u" style="animation-delay:1s;left:13%;top:10%">美食探店</div>
+    <div class="s8-bubble s8-bg1 a-u" style="animation-delay:1.15s;right:13%;top:5%">实习经验</div>
+    <div class="s8-bubble s8-bg2 a-u" style="animation-delay:1.3s;right:10%;top:55%">苏州文化</div>
+    <div class="s8-bubble s8-bg2 a-u" style="animation-delay:1.45s;left:16%;top:60%">学长学姐</div>
+  </div>
+  <div class="s8-bottom a-f" style="animation-delay:1.65s">不只是通知栏，是跟同学们有关系的地方</div>
+</div>
+
+<!-- ==================== SLIDE 9 ==================== -->
+<div class="slide s9" id="slide8">
+  <div class="s9-setup a-f" style="animation-delay:.3s">文宣部不缺会写推文的人。</div>
+  <div style="height:24px"></div>
+  <div class="s9-setup a-f" style="animation-delay:.7s">缺的是——</div>
+  <div class="s9-phrases">
+    <div class="s9-phrase"><div class="s9-text a-z" style="animation-delay:1.1s">准时发出</div><div class="s9-line a-wc" style="animation-delay:1.45s"></div></div>
+    <div class="s9-phrase"><div class="s9-text a-z" style="animation-delay:1.3s">一次做对</div><div class="s9-line a-wc" style="animation-delay:1.65s"></div></div>
+    <div class="s9-phrase"><div class="s9-text a-z" style="animation-delay:1.5s">真正被看见</div><div class="s9-line a-wc" style="animation-delay:1.85s"></div></div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 10 ==================== -->
+<div class="slide s10" id="slide9">
+  <div class="s10-thanks a-z" style="animation-delay:.2s">谢谢观看</div>
+  <div class="s10-sub a-f" style="animation-delay:.85s">张德智 | 新媒体中心文宣部负责人竞选</div>
+  <div class="s10-logo a-f" style="animation-delay:1.3s"></div>
+</div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+const pageNum=document.getElementById('pageNum');
+const progressDots=document.getElementById('progressDots');
+const dots=document.querySelectorAll('.progress-dot');
+
+function showSlide(idx){
+  slides.forEach((s,i)=>{
+    s.classList.toggle('active',i===idx);
+    if(i===idx){
+      s.querySelectorAll('[class*="a-"]').forEach(el=>{
+        el.style.animationName='none';
+        void el.offsetHeight;
+        el.style.animationName='';
+      });
+    }
+  });
+  const n=idx+1;
+  pageNum.textContent=String(n).padStart(2,'0')+' / 10';
+  pageNum.classList.toggle('show',n!==1&&n!==10);
+  if(idx>=3&&idx<=5){
+    progressDots.classList.add('show');
+    dots.forEach((d,i)=>{d.className='progress-dot';if(i<idx-3)d.classList.add('done');else if(i===idx-3)d.classList.add('active');});
+  }else{
+    progressDots.classList.remove('show');
+  }
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'&&current<9)showSlide(++current);
+  if(e.key==='ArrowLeft'&&current>0)showSlide(--current);
+});
+
+let touchStartX=0;
+document.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].screenX-touchStartX;
+  if(dx<-50&&current<9)showSlide(++current);
+  if(dx>50&&current>0)showSlide(--current);
+});
+
+showSlide(0);
+</script>
+</body>
+</html>
